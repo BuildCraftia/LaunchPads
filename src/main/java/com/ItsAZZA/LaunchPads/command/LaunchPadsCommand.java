@@ -100,9 +100,8 @@ public class LaunchPadsCommand implements CommandExecutor {
         }
 
         String sound = args[1].toUpperCase();
-        try {
-            Sound.valueOf(sound);
-        } catch (IllegalArgumentException e) {
+        if (LaunchPadsMain.soundByName(sound) == null) {
+            player.sendMessage("§cCouldn't find a sound for " + sound);
             return;
         }
 
@@ -142,9 +141,7 @@ public class LaunchPadsCommand implements CommandExecutor {
     }
 
     private void setParticle(Player player, String particle) {
-        try {
-            Particle.valueOf(particle);
-        } catch (IllegalArgumentException e) {
+        if (LaunchPadsMain.particleByName(particle) == null) {
             player.sendMessage("§cCouldn't find a particle for " + particle);
             return;
         }

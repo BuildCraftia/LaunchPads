@@ -35,7 +35,7 @@ public class OnStep implements Listener {
 
         Sign sign = (Sign) dataBlock.getState();
         String label = sign.getLine(0);
-        if (!label.equalsIgnoreCase("[launch]")) return;
+        if (label == null || !label.equalsIgnoreCase("[launch]")) return;
 
         Player player = event.getPlayer();
 
@@ -51,7 +51,7 @@ public class OnStep implements Listener {
         boolean soundsEnabled = config.getBoolean("sound.enabled");
 
         String sound = config.getString("sound.sound");
-        Sound bukkitSound = getBukkitSoundOrNull(sound);
+        Sound bukkitSound = LaunchPadsMain.soundByName(sound);
 
         if (bukkitSound == null) {
             player.sendMessage("§cError: Could not find sound for " + sound);
@@ -91,11 +91,8 @@ public class OnStep implements Listener {
             String particleString = config.getString("particle.particle");
             int amount = config.getInt("particle.amount");
 
-            Particle particle;
-
-            try {
-                particle = Particle.valueOf(particleString);
-            } catch (IllegalArgumentException e) {
+            Particle particle = LaunchPadsMain.particleByName(particleString);
+            if (particle == null) {
                 player.sendMessage("§cError: Could not find particle for " + particleString);
                 return;
             }
@@ -144,14 +141,6 @@ public class OnStep implements Listener {
         try {
             return Double.parseDouble(string);
         } catch (NumberFormatException | NullPointerException e) {
-            return null;
-        }
-    }
-
-    private Sound getBukkitSoundOrNull(String string) {
-        try {
-            return Sound.valueOf(string);
-        } catch (IllegalArgumentException e) {
             return null;
         }
     }

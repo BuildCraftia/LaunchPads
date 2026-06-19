@@ -1,7 +1,7 @@
 name: LaunchPads
 version: 1.4.0
 main: com.ItsAZZA.LaunchPads.LaunchPadsMain
-api-version: 1.13
+api-version: 1.21
 authors: [ItsAZZA]
 commands:
   launchpads:
